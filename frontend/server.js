@@ -3,6 +3,7 @@
 // - Repassa /api/<recurso>/... para o microsserviço dono daquele recurso
 // - GET /api/status diz quais serviços estão no ar
 import http from 'node:http';
+import https from 'node:https';
 import { readFile } from 'node:fs/promises';
 import { join, normalize, extname } from 'node:path';
 
@@ -61,9 +62,16 @@ function repassar(req, res, caminho) {
   const nome = regra[1];
   const destino = new URL(caminho, SERVICOS[nome]);
 
-  const proxy = http.request(
+  // Local os serviços são http://localhost; na nuvem são https://...onrender.com.
+  const cliente = destino.protocol === 'https:' ? https : http;
+  // Repassa só os cabeçalhos que interessam ao serviço (sem os do proxy da nuvem).
+  const headers = { host: destino.host, accept: req.headers.accept ?? 'application/json' };
+  if (req.headers['content-type']) headers['content-type'] = req.headers['content-type'];
+  if (req.headers['content-length']) headers['content-length'] = req.headers['content-length'];
+
+  const proxy = cliente.request(
     destino,
-    { method: req.method, headers: { ...req.headers, host: destino.host } },
+    { method: req.method, headers },
     (resposta) => {
       res.writeHead(resposta.statusCode, resposta.headers);
       resposta.pipe(res);
