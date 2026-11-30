@@ -26,7 +26,9 @@ O Serviço de Reservas envia para `POST /notificacoes` um JSON assim:
 }
 ```
 
-`tipo` pode ser `RESERVA_CRIADA`, `RESERVA_CONFIRMADA` ou `RESERVA_CANCELADA`. O serviço pode guardar a notificação no banco e, se quiser, buscar o e-mail do usuário no Serviço de Usuários para "enviar" a mensagem (um log já serve).
+`tipo` pode ser `RESERVA_CRIADA`, `RESERVA_CONFIRMADA` ou `RESERVA_CANCELADA`. O serviço guarda a notificação no banco e busca o e-mail do usuário no Serviço de Usuários (`GET {USUARIOS_URL}/usuarios/:id`) para "enviar" a mensagem (um log já serve).
+
+Este serviço é o **consumidor** do colega: ele chama o Serviço de Usuários (e-mail do destinatário) e o Serviço de Salas (`GET {SALAS_URL}/salas/:id`, para conferir se a sala existe antes de vincular um recurso).
 
 Endpoints sugeridos no diagrama:
 
@@ -35,6 +37,7 @@ Endpoints sugeridos no diagrama:
 | POST | `/recursos` | cadastrar recurso |
 | POST | `/salas/:id/recursos` | vincular recurso a uma sala (o gateway já manda essa rota para cá) |
 | GET | `/salas/:id/recursos` | recursos de uma sala |
+| GET | `/notificacoes?usuarioId=` | notificações enviadas |
 
 ## Como ligar no resto do sistema
 
@@ -42,4 +45,4 @@ Endpoints sugeridos no diagrama:
 2. No `servico-reservas/.env`, descomente `NOTIFICACOES_URL=http://localhost:3004`.
 3. O gateway já encaminha `/api/recursos`, `/api/notificacoes` e `/api/salas/:id/recursos` para `http://localhost:3004`.
 
-Substitua este README pelo do seu serviço quando começar.
+A especificação completa está em [AGENTS.md](../AGENTS.md), seção 4. Substitua este README pelo do seu serviço quando começar.

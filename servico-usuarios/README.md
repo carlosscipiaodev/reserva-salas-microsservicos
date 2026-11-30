@@ -30,7 +30,7 @@ Endpoints sugeridos no diagrama, para completar o serviço:
 |---|---|---|
 | POST | `/usuarios` | cadastrar usuário |
 | PUT | `/usuarios/:id` | atualizar cadastro |
-| POST | `/auth/login` | login (`{ email, senha }`) |
+| POST | `/auth/login` | login (`{ email, senha }`), responde `{ id, nome, tipo }` ou `401` |
 | POST | `/auth/recuperar` | recuperar senha |
 
 ## Como ligar no resto do sistema
@@ -40,4 +40,4 @@ Endpoints sugeridos no diagrama, para completar o serviço:
 3. O gateway (`frontend/server.js`) já encaminha `/api/usuarios` e `/api/auth` para `http://localhost:3003`.
 4. Quando o serviço estiver no ar, a aba **Usuários e Recursos** lista os usuários e o formulário de reserva troca o campo de texto por uma lista para escolher o usuário.
 
-Substitua este README pelo do seu serviço quando começar, explicando como instalar e rodar.
+A especificação completa está em [AGENTS.md](../AGENTS.md), seção 4. Substitua este README pelo do seu serviço quando começar, explicando como instalar e rodar.
