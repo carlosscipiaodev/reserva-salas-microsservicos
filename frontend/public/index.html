@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reserva de Salas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>Reserva de Salas</h1>
+      <p class="sub">Gerenciamento e reserva de salas · arquitetura de microsserviços</p>
+    </div>
+    <ul class="status" id="status" aria-label="Situação dos serviços"></ul>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button role="tab" class="aba ativa" data-aba="reservas">Reservas</button>
+    <button role="tab" class="aba" data-aba="salas">Salas</button>
+    <button role="tab" class="aba" data-aba="colega">Usuários e Recursos</button>
+  </nav>
+
+  <main>
+    <!-- ================= RESERVAS ================= -->
+    <section id="aba-reservas" class="painel">
+      <div class="grade">
+        <form id="form-reserva" class="cartao">
+          <h2>Nova reserva</h2>
+          <label>Usuário
+            <select id="r-usuario-select" hidden></select>
+            <input id="r-usuario" placeholder="id do usuário (ex.: 1)" required>
+          </label>
+          <label>Sala
+            <select id="r-sala" required></select>
+          </label>
+          <div class="linha">
+            <label>Data <input type="date" id="r-data" required></label>
+            <label>Início <input type="time" id="r-inicio" value="08:00" required></label>
+            <label>Fim <input type="time" id="r-fim" value="10:00" required></label>
+          </div>
+          <label>Motivo <input id="r-motivo" placeholder="Aula, reunião, prova..."></label>
+          <p id="r-disp" class="aviso" hidden></p>
+          <div class="acoes">
+            <button type="button" id="btn-disp" class="secundario">Verificar disponibilidade</button>
+            <button type="submit">Reservar</button>
+          </div>
+        </form>
+
+        <div class="cartao">
+          <div class="cab">
+            <h2>Reservas</h2>
+            <div class="filtros">
+              <input id="f-usuario" placeholder="Filtrar por usuário">
+              <select id="f-status">
+                <option value="">Todos os status</option>
+                <option>PENDENTE</option><option>CONFIRMADA</option><option>CANCELADA</option>
+              </select>
+            </div>
+          </div>
+          <div class="tabela-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Sala</th><th>Data</th><th>Horário</th><th>Usuário</th><th>Status</th><th></th></tr></thead>
+              <tbody id="lista-reservas"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SALAS ================= -->
+    <section id="aba-salas" class="painel" hidden>
+      <div class="grade">
+        <form id="form-sala" class="cartao">
+          <h2 id="titulo-form-sala">Cadastrar sala</h2>
+          <input type="hidden" id="s-id">
+          <label>Nome <input id="s-nome" required></label>
+          <div class="linha">
+            <label>Capacidade <input type="number" min="1" id="s-capacidade" required></label>
+            <label class="largo">Localização <input id="s-local" placeholder="Bloco, andar" required></label>
+          </div>
+          <div class="acoes">
+            <button type="button" id="btn-cancelar-edicao" class="secundario" hidden>Cancelar edição</button>
+            <button type="submit">Salvar sala</button>
+          </div>
+        </form>
+
+        <div class="cartao">
+          <div class="cab">
+            <h2>Salas</h2>
+            <label class="inline">Agenda do dia <input type="date" id="agenda-data"></label>
+          </div>
+          <div id="lista-salas" class="salas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SERVIÇOS DO COLEGA ================= -->
+    <section id="aba-colega" class="painel" hidden>
+      <div class="grade duas">
+        <div class="cartao">
+          <h2>Usuários</h2>
+          <p class="nota">Serviço de Usuários, feito pelo colega em outra linguagem (porta 3003).</p>
+          <div id="lista-usuarios"></div>
+        </div>
+        <div class="cartao">
+          <h2>Recursos</h2>
+          <p class="nota">Serviço de Recursos e Notificações, feito pelo colega (porta 3004).</p>
+          <div id="lista-recursos"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
