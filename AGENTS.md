@@ -143,8 +143,10 @@ Para publicar os serviços do colega:
 
    Para `reservasalas-recursos`, use `DB_NAME=recursos_db` e acrescente
    `SALAS_URL=https://reservasalas-salas.onrender.com` e `USUARIOS_URL=https://reservasalas-usuarios.onrender.com`.
-3. Faça commit e push. O Render da conta do Carlos cria os serviços novos a partir do `render.yaml`.
-4. Avise o Carlos: ele preenche as variáveis secretas (`DB_HOST`, `DB_USER`, `DB_PASSWORD`) no painel do Render
+3. Faça commit e push e **avise o Carlos**. O Render está ligado ao repositório pelo link público (sem publicação
+   automática): o Carlos abre o Blueprint `reserva-salas` no Render e clica em **Manual Sync** para criar os serviços novos.
+   Mudanças de código também só entram no ar depois de um **Manual Deploy** do serviço.
+4. O Carlos preenche as variáveis secretas (`DB_HOST`, `DB_USER`, `DB_PASSWORD`) no painel do Render
    e liga os serviços: `USUARIOS_URL` e `NOTIFICACOES_URL` em `reservasalas-reservas`;
    `USUARIOS_URL` e `RECURSOS_URL` em `reservasalas-web`.
 

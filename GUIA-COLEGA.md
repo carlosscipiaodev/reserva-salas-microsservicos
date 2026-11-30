@@ -84,7 +84,7 @@ Os meus serviços estão no **Render** e o banco está no **TiDB Cloud** (MySQL 
 
 1. Crie um `Dockerfile` em cada uma das suas pastas (peça para a IA; ela sabe pelo `AGENTS.md`, seção 6).
 2. Adicione os seus 2 serviços no final do arquivo `render.yaml`, usando o modelo do `AGENTS.md`.
-3. Faça commit, push e **me avise**. Eu coloco a senha do banco no Render e ligo os seus serviços aos meus.
+3. Faça commit, push e **me avise**. Eu sincronizo o Render (ele não publica sozinho a cada push), coloco a senha do banco e ligo os seus serviços aos meus.
 
 ## Passo 5: suas entregas (individuais)
 

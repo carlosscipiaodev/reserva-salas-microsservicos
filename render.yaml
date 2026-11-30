@@ -1,5 +1,6 @@
 # Implantação na nuvem (Render, plano grátis). O Render lê este arquivo como "Blueprint"
-# e cria um serviço web para cada item. Cada push na main publica de novo.
+# e cria um serviço web para cada item. O Blueprint usa o link público do repositório,
+# então novos pushes entram no ar com "Manual Sync" (Blueprint) ou "Manual Deploy" (serviço).
 # Os bancos MySQL ficam no TiDB Cloud (compatível com MySQL): salas_db e reservas_db
 # são criados automaticamente pelos serviços na primeira execução.
 #

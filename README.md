@@ -125,7 +125,7 @@ Os contratos que o Serviço de Reservas e o frontend esperam estão em [servico-
 
 | Parte | Onde |
 |---|---|
-| Serviços web (Salas, Reservas, frontend) | [Render](https://render.com), plano grátis, criados pelo [render.yaml](render.yaml) a cada push na `main` |
+| Serviços web (Salas, Reservas, frontend) | [Render](https://render.com), plano grátis, criados pelo [render.yaml](render.yaml); atualizações entram no ar com Manual Deploy/Sync |
 | Bancos `salas_db` e `reservas_db` | [TiDB Cloud](https://tidbcloud.com) Starter (compatível com MySQL, conexão TLS) |
 
 | Serviço | URL |
