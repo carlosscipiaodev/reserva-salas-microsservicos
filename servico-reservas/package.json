@@ -1,0 +1,22 @@
+{
+  "name": "servico-reservas",
+  "version": "1.0.0",
+  "description": "Microsserviço de Reservas (consumidor): realiza, confirma, cancela e consulta reservas",
+  "private": true,
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "engines": {
+    "node": ">=20.12"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mysql2": "^3.14.0"
+  },
+  "optionalDependencies": {
+    "mysql-memory-server": "^1.10.0"
+  }
+}
