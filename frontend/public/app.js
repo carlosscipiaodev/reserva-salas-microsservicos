@@ -15,12 +15,22 @@ function toast(msg, erro = false) {
   toast.timer = setTimeout(() => (t.className = 'toast'), 3500);
 }
 
+const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+
+// No plano grátis da nuvem os serviços "dormem" e levam até ~1 min para acordar.
+// Enquanto isso a nuvem responde 502/503: tenta de novo por até ~75 s.
 async function api(caminho, opcoes = {}) {
-  const r = await fetch(`/api${caminho}`, {
-    ...opcoes,
-    headers: { 'Content-Type': 'application/json' },
-    body: opcoes.body ? JSON.stringify(opcoes.body) : undefined,
-  });
+  let r;
+  for (let tentativa = 0; tentativa < 15; tentativa++) {
+    r = await fetch(`/api${caminho}`, {
+      ...opcoes,
+      headers: { 'Content-Type': 'application/json' },
+      body: opcoes.body ? JSON.stringify(opcoes.body) : undefined,
+    });
+    if (![502, 503, 504].includes(r.status)) break;
+    if (tentativa === 0) toast('Acordando os serviços na nuvem, aguarde alguns segundos…');
+    await espera(5000);
+  }
   const corpo = r.status === 204 ? null : await r.json().catch(() => null);
   if (!r.ok) throw new Error(corpo?.erro ?? `erro ${r.status}`);
   return corpo;
