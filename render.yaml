@@ -1,0 +1,83 @@
+# Implantação na nuvem (Render, plano grátis). O Render lê este arquivo como "Blueprint"
+# e cria um serviço web para cada item. Cada push na main publica de novo.
+# Os bancos MySQL ficam no TiDB Cloud (compatível com MySQL): salas_db e reservas_db
+# são criados automaticamente pelos serviços na primeira execução.
+#
+# Variáveis com "sync: false" são preenchidas no painel do Render (senha nunca vai pro Git).
+
+services:
+  # ---------------- Carlos (JavaScript / Node.js) ----------------
+  - type: web
+    name: reservasalas-salas
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: servico-salas
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /saude
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_NAME
+        value: salas_db
+
+  - type: web
+    name: reservasalas-reservas
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: servico-reservas
+    buildCommand: npm ci --omit=optional
+    startCommand: npm start
+    healthCheckPath: /saude
+    envVars:
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: DB_SSL
+        value: "true"
+      - key: DB_NAME
+        value: reservas_db
+      - key: SALAS_URL
+        value: https://reservasalas-salas.onrender.com
+      # Serviços do colega: preencher no painel quando estiverem publicados.
+      - key: USUARIOS_URL
+        sync: false
+      - key: NOTIFICACOES_URL
+        sync: false
+
+  # ---------------- Frontend + API Gateway ----------------
+  - type: web
+    name: reservasalas-web
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: frontend
+    buildCommand: echo "sem dependências"
+    startCommand: npm start
+    envVars:
+      - key: SALAS_URL
+        value: https://reservasalas-salas.onrender.com
+      - key: RESERVAS_URL
+        value: https://reservasalas-reservas.onrender.com
+      - key: USUARIOS_URL
+        sync: false
+      - key: RECURSOS_URL
+        sync: false
+
+  # ---------------- Colega (outra linguagem) ----------------
+  # O colega adiciona os serviços dele aqui (veja GUIA-COLEGA.md, seção "Nuvem").

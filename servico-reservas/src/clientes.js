@@ -8,13 +8,16 @@ const SALAS_URL = () => process.env.SALAS_URL || 'http://localhost:3001';
 const USUARIOS_URL = () => process.env.USUARIOS_URL;
 const NOTIFICACOES_URL = () => process.env.NOTIFICACOES_URL;
 
+// Na nuvem grátis (Render) um serviço parado leva até ~1 min para acordar.
+const TEMPO_LIMITE = Number(process.env.TIMEOUT_MS || 60000);
+
 async function chamar(nomeServico, url, opcoes = {}) {
   let resposta;
   try {
     resposta = await fetch(url, {
       ...opcoes,
       headers: { 'Content-Type': 'application/json', ...opcoes.headers },
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(TEMPO_LIMITE),
     });
   } catch {
     throw new ErroHttp(503, `Serviço de ${nomeServico} indisponível`);
@@ -75,7 +78,7 @@ export const notificacoes = {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(evento),
-      signal: AbortSignal.timeout(4000),
+      signal: AbortSignal.timeout(TEMPO_LIMITE),
     }).catch(() => console.warn(`não foi possível notificar (${evento.tipo})`));
   },
 };

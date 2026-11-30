@@ -3,7 +3,7 @@ import mysql from 'mysql2/promise';
 let embutido = null;
 
 // Conecta no MySQL do serviço e cria as tabelas.
-// Com DB_HOST no .env usa um MySQL de verdade; sem ele sobe um MySQL embutido
+// Com DB_HOST no .env usa um MySQL de verdade (DB_SSL=true para banco na nuvem); sem ele sobe um MySQL embutido
 // (mysql-memory-server), só para desenvolvimento, que é apagado ao parar o serviço.
 export async function conectar(schemaSql, nomeBanco) {
   let config;
@@ -14,6 +14,8 @@ export async function conectar(schemaSql, nomeBanco) {
       port: Number(process.env.DB_PORT || 3306),
       user: process.env.DB_USER || 'root',
       password: process.env.DB_PASSWORD || '',
+      // Bancos na nuvem (TiDB Cloud, Aiven, Azure...) exigem conexão segura.
+      ...(process.env.DB_SSL === 'true' && { ssl: { minVersion: 'TLSv1.2', rejectUnauthorized: true } }),
     };
     const admin = await mysql.createConnection(config);
     await admin.query(`CREATE DATABASE IF NOT EXISTS \`${nomeBanco}\``);

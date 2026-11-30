@@ -4,6 +4,10 @@ Sistema de gerenciamento e reserva de salas dividido em microsserviços. É o Tr
 
 Este é um **monorepo**: todos os serviços da equipe ficam neste repositório, um em cada pasta.
 
+**Na nuvem:** https://reservasalas-web.onrender.com (Render, plano grátis: o primeiro acesso pode levar até 1 minuto).
+
+> **Colega:** comece pelo [GUIA-COLEGA.md](GUIA-COLEGA.md). Se for usar IA, ela deve ler o [AGENTS.md](AGENTS.md).
+
 ## Equipe
 
 | Integrante | GitHub | Serviços | Linguagem |
@@ -117,25 +121,27 @@ Códigos de erro: `400` para dado inválido, `404` quando a reserva ou a sala n�
 
 Os contratos que o Serviço de Reservas e o frontend esperam estão em [servico-usuarios/README.md](servico-usuarios/README.md) e [servico-recursos/README.md](servico-recursos/README.md).
 
+## Nuvem
+
+| Parte | Onde |
+|---|---|
+| Serviços web (Salas, Reservas, frontend) | [Render](https://render.com), plano grátis, criados pelo [render.yaml](render.yaml) a cada push na `main` |
+| Bancos `salas_db` e `reservas_db` | [TiDB Cloud](https://tidbcloud.com) Starter (compatível com MySQL, conexão TLS) |
+
+| Serviço | URL |
+|---|---|
+| Frontend + API Gateway | https://reservasalas-web.onrender.com |
+| Salas | https://reservasalas-salas.onrender.com |
+| Reservas | https://reservasalas-reservas.onrender.com |
+
+As senhas do banco ficam só no painel do Render (variáveis `DB_HOST`, `DB_USER` e `DB_PASSWORD`), nunca no Git.
+
 ## Como contribuir (para o colega)
 
-O professor exige controle de versão. **Não envie arquivos pela interface do site do GitHub**, porque isso tira pontos. Use o Git pela linha de comando, pelo GitHub Desktop ou pelo VS Code.
+O passo a passo completo está no [GUIA-COLEGA.md](GUIA-COLEGA.md). O mais importante:
 
-```bash
-git clone https://github.com/carlosscipiaodev/reserva-salas-microsservicos.git
-cd reserva-salas-microsservicos
-git config user.name "Seu Nome"
-git config user.email "seu-email-do-github"
-```
-
-Trabalhe só nas suas pastas (`servico-usuarios/` e `servico-recursos/`) e faça commits pequenos e frequentes:
-
-```bash
-git pull
-git add servico-usuarios
-git commit -m "feat(usuarios): cadastro e login"
-git push
-```
+* O professor exige controle de versão. **Não envie arquivos pela interface do site do GitHub**, porque isso tira pontos. Use o Git pela linha de comando, pelo GitHub Desktop ou pelo VS Code.
+* Trabalhe só nas suas pastas (`servico-usuarios/` e `servico-recursos/`) e faça commits pequenos e frequentes, com o seu nome.
 
 Para o relatório, a listagem de commits de todos os integrantes sai com:
 
