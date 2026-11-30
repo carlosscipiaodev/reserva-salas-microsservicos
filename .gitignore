@@ -1,0 +1,23 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Configuração local (cada um tem a sua; use os .env.example)
+.env
+
+# Java / Python / .NET (serviços do colega)
+target/
+build/
+bin/
+obj/
+*.class
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
