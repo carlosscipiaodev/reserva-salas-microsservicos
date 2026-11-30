@@ -13,7 +13,7 @@ Este é um **monorepo**: todos os serviços da equipe ficam neste repositório, 
 | Integrante | GitHub | Serviços | Linguagem |
 |---|---|---|---|
 | Carlos Scipião | [@carlosscipiaodev](https://github.com/carlosscipiaodev) | Serviço de Salas (provedor) e Serviço de Reservas (consumidor) | JavaScript (Node.js + Express) |
-| Victor Hugo | [@stopzx](https://github.com/stopzx) | Serviço de Usuários e Serviço de Recursos/Notificações | _(a definir; não pode ser JavaScript)_ |
+| Victor Hugo | [@stopzx](https://github.com/stopzx) | Serviço de Usuários e Serviço de Recursos/Notificações | Java 21 + Spring Boot |
 
 ## Arquitetura
 

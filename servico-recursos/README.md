@@ -1,7 +1,7 @@
 # Serviço de Recursos e Notificações (a fazer pelo colega)
 
 **Responsável:** Victor Hugo ([@stopzx](https://github.com/stopzx))
-**Linguagem:** a mesma do Serviço de Usuários ou outra, **menos JavaScript/TypeScript**.
+**Linguagem:** Java 21 + Spring Boot.
 **Porta:** `3004`
 **Banco de dados:** próprio (ex.: `recursos_db`).
 

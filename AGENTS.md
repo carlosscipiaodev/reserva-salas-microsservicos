@@ -28,8 +28,8 @@ em **microsserviços**. A equipe tem 2 integrantes e usa este repositório como 
 | `servico-salas/` | Salas (**provedor**) | Carlos | JavaScript (Node.js + Express) | 3001 | `salas_db` | ✅ pronto e na nuvem |
 | `servico-reservas/` | Reservas (**consumidor**) | Carlos | JavaScript (Node.js + Express) | 3002 | `reservas_db` | ✅ pronto e na nuvem |
 | `frontend/` | Página HTML + API Gateway | Carlos | JavaScript | 8080 | – | ✅ pronto e na nuvem |
-| `servico-usuarios/` | Usuários (**provedor**) | **Victor Hugo (@stopzx)** | **qualquer uma, menos JavaScript/TypeScript** | 3003 | `usuarios_db` | ❌ a fazer |
-| `servico-recursos/` | Recursos + Notificações (**consumidor**) | **Victor Hugo (@stopzx)** | a mesma do colega | 3004 | `recursos_db` | ❌ a fazer |
+| `servico-usuarios/` | Usuários (**provedor**) | **Victor Hugo (@stopzx)** | **Java 21 + Spring Boot** | 3003 | `usuarios_db` | ❌ a fazer |
+| `servico-recursos/` | Recursos + Notificações (**consumidor**) | **Victor Hugo (@stopzx)** | **Java 21 + Spring Boot** | 3004 | `recursos_db` | ❌ a fazer |
 
 Se você é a IA do colega, **a sua tarefa é construir `servico-usuarios/` e `servico-recursos/`**.
 Pergunte ao colega qual linguagem ele quer usar (Java/Spring Boot, Python/FastAPI ou Flask, C#/.NET, Go, PHP...)
