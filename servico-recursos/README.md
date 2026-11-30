@@ -1,6 +1,6 @@
 # Serviço de Recursos e Notificações (a fazer pelo colega)
 
-**Responsável:** _(nome do colega)_
+**Responsável:** Victor Hugo ([@stopzx](https://github.com/stopzx))
 **Linguagem:** a mesma do Serviço de Usuários ou outra, **menos JavaScript/TypeScript**.
 **Porta:** `3004`
 **Banco de dados:** próprio (ex.: `recursos_db`).

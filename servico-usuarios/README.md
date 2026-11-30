@@ -1,6 +1,6 @@
 # Serviço de Usuários (a fazer pelo colega)
 
-**Responsável:** _(nome do colega)_
+**Responsável:** Victor Hugo ([@stopzx](https://github.com/stopzx))
 **Linguagem:** qualquer uma, **menos JavaScript/TypeScript** (o Carlos já usa JavaScript). Por exemplo: Java (Spring Boot), Python (Flask/FastAPI), C# (.NET), Go, PHP.
 **Porta:** `3003`
 **Banco de dados:** próprio (ex.: `usuarios_db`), separado dos bancos de Salas e Reservas.
